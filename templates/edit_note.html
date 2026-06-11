@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit_note</title>
+    <style>
+        body{
+            background-color: bisque;
+            color:rgb(49, 5, 5);
+            padding: 16px;
+            text-align: center;
+            }
+        button{
+            background-color: rgb(82, 132, 115);
+            color: rgb(232, 245, 241);
+            font-size:20px;
+            text-align: center;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            padding: 16px;
+              }
+        button:hover{
+               
+            background-color: #8bc48e;
+            transform: scale(1.05); 
+        }
+        input{
+            font-size: 16px;
+        
+        }
+        
+    </style>
+</head>
+<body>
+    <h1>Edit note</h1>
+    <form method="POST"> 
+        {% csrf_token %} 
+        <input type="text" name="title" value="{{ note.title }}" required> 
+        <br><br>
+        <textarea name="content" rows="5" cols="40" required>{{ note.content }}</textarea> 
+        <br><br>
+         <button type="submit">Update Note</button> 
+        </form>
+</body>
+</html>

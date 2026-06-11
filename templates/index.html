@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Note_taking_app</title>
+    <style>
+        body{
+            background-color: rgb(200, 162, 162);
+            text-align: center;
+            color: rgb(56, 4, 4);
+            padding: 16px;
+        }
+        button{
+            background-color: rgb(82, 132, 115);
+            color: rgb(232, 245, 241);
+            font-size:20px;
+            text-align: center;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            
+        }
+        button:hover{
+               
+            background-color: #8bc48e;
+            transform: scale(1.05); 
+        }
+        input{
+            font-size: 16px;
+        
+        }
+        .note-box{
+            width: 80%;
+            margin: 20px auto;
+            padding: 20px;
+            background: rgb(255, 219, 219);
+            border-radius: 12px;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+        }
+    </style>
+</head>
+<body>
+   
+        
+    <form action="" method="POST">
+         {% csrf_token %}
+         <h1 style="  color: rgba(1, 27, 17, 0.841); ">NOTE TAKING APP</h1>
+         <div  class="note-box">
+        <h2>LOGIN</h2>
+        <label for="" >USERNAME</label>
+        <input type="text" name="name"><br><br>
+        <label for="">PASSWORD</label>
+        <input type="password" name="pswd">
+        <br><br><br>
+    </div>
+    <div>
+        <button >LOGIN</button>
+        <button>
+             <a href="{% url 'register'%}" style="text-decoration: none; color: rgb(232, 245, 241);">REGISTER</a>
+        </button>
+    </div>
+     </form>
+</body>
+</html>

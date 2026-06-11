@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <style>
+        body{
+            
+            background-color: rgb(195, 180, 162);
+            text-align: center;
+        }
+        .navbar{
+            background-color: rgb(202, 145, 115);
+            color:rgb(154, 9, 9);
+            padding:15px ;
+            display:flex;
+            justify-content:space-around;
+           
+            
+        }
+        .container{
+            width:80%;
+            margin:30px auto;
+        }
+        .note-card{
+        background:white;
+        padding:15px;
+        margin-bottom:15px;
+        border-radius:8px;
+        box-shadow:0 2px 5px rgba(0,0,0,0.2);
+        }
+        .actions{
+            margin-top:10px;
+            text-align: center;
+            padding: 16px;
+           
+        }
+        .edit{
+            background:#e0bc81;
+            text-align: center;
+            padding: 16px;
+            font-size: 16px;
+            margin-right: 20px;
+        }
+        .delete{
+            background:#e0bc81;
+            text-align: center;
+            padding: 16px;
+            font-size: 16px;
+        }
+        .search-box{
+            margin:20px;
+            
+        }
+
+        .search-box input{
+           width: 500px;  
+           height: 45px;   
+           font-size: 18px;
+           padding: 10px;
+           border-radius: 8px;
+        }
+        button:hover{
+               
+            background-color: #5c1616;
+            transform: scale(1.05); 
+        }
+         button{
+            background-color: rgb(94, 32, 32);
+            color: rgb(232, 245, 241);
+            font-size:12px;
+            text-align: center;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            padding: 16px;
+              }
+        .search-box button{
+            padding:10px 15px;
+            font-size: 14px;
+            color:rgb(117, 38, 32);
+            border:none;
+            border-radius:5px;
+            cursor:pointer;
+        }
+        .right-section{
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .nav_links{
+            margin-top: 10px;
+            display: flex;
+            gap: 100px;  
+            
+
+        }
+
+        .nav_links a{
+            color: rgb(255, 255, 255);
+            text-decoration: none;
+            font-size: 18px;
+            
+        }
+        input[name="q"]{
+            width: 300px;
+            height: 25px;
+            font-size: 18px;
+            padding-left: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <h2 style="text-decoration: underline;">My notes</h2>
+        <br><br>
+         <div class="right-section">
+    <form method="GET">
+        <input type="text" name="q" placeholder="Search notes...">
+        <button type="submit">Search</button>
+    </form>
+ 
+        <div class="nav_links">
+           
+            <a href="{% url 'add_note' %}" style="color:rgb(154, 9, 9); text-decoration: none;">+ Add Note</a>
+            <a href="{% url 'logout' %}" style="color:rgb(154, 9, 9); text-decoration: none;">Logout</a>
+            </div>
+        </div>
+       </div>
+   <div class="container">
+<h3>Number of notes: {{ notes|length }}</h3>
+    {% for note in notes %}
+        <div class="note-card">
+
+        <h3>{{ note.title }}</h3>
+        <p>{{ note.content }}</p>
+       
+
+    
+        <div class="actions">
+            <a href="{% url 'edit_note' note.id %}"  style="text-decoration: none; color: rgb(39, 79, 67);" class="edit">Edit</a>
+            <a href="{% url 'delete_note' note.id %}"  style="text-decoration: none; color: rgb(39, 79, 67);" class="delete">Delete</a><br>
+        </div>
+ </div>
+    
+    {% empty %}
+        <h2 style="color: rgb(85, 21, 21);">No notes available</h2>
+    {% endfor %}
+ </div>
+
+    
+</body>
+</html>
